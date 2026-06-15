@@ -1,5 +1,6 @@
 import type { ReactNode } from "react"
 import type { Metadata, Viewport } from "next"
+import { Analytics } from "@vercel/analytics/next"
 
 import "./globals.css"
 import { KonamiListener } from "@/components/konami-listener"
@@ -60,6 +61,7 @@ export default function RootLayout({
           </TooltipProvider>
         </ThemeProvider>
         <KonamiListener />
+        <Analytics />
       </body>
     </html>
   )
