@@ -280,7 +280,6 @@ const featuredProjects: z.input<typeof ProjectSchema>[] = [
     featured: false,
   },
 
-
   {
     slug: "whatsapp-pro",
     name: "Whatsapp Pro",

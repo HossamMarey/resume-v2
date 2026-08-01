@@ -80,7 +80,7 @@ function RoleItem({ role }: { role: Role }) {
       </div>
 
       {/* Role content */}
-      <div className="pb-2 -mt-1.5">
+      <div className="-mt-1.5 pb-2">
         <h3 className="text-sm font-semibold break-words text-foreground">
           {role.name}
         </h3>
