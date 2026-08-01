@@ -119,10 +119,10 @@ const rawProfile: Profile = {
   personalInfo: [
     { label: "Nationality", value: "Egyptian" },
     { label: "DOB", value: "11/1992" },
-    { label: "Address", value: "Mansoura (ready to relocate)" },
+    { label: "Address", value: "Mansoura and Cairo (ready to relocate)" },
     { label: "Freelance", value: "Available" },
     { label: "Status", value: "Buguard (full time)" },
-    { label: "Last Update", value: "June. 2026" },
+    { label: "Last Update", value: "July. 2026" },
   ],
   metrics: [
     { label: "Years shipped", value: String(yearsShipped), suffix: "+" },

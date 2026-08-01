@@ -94,8 +94,8 @@ describe("RecruiterResume", () => {
       screen.getAllByText(experience[0].company).length
     ).toBeGreaterThanOrEqual(1)
     expect(
-      screen.getByText(new RegExp(experience[0].roles[0].name))
-    ).toBeInTheDocument()
+      screen.getAllByText(new RegExp(experience[0].roles[0].name)).length
+    ).toBeGreaterThanOrEqual(1)
   })
 
   it("renders Full-time and Freelance subsection headings when data exists", () => {

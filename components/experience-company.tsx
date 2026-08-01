@@ -72,7 +72,7 @@ function RoleItem({ role }: { role: Role }) {
   const dateRange = formatDateRange(role.startDate, role.endDate)
 
   return (
-    <li className="flex gap-3">
+    <li className="flex gap-3 pb-3">
       {/* Timeline rail */}
       <div className="flex flex-col items-center" aria-hidden="true">
         <div className="size-2 rounded-full bg-muted-foreground"></div>
@@ -80,7 +80,7 @@ function RoleItem({ role }: { role: Role }) {
       </div>
 
       {/* Role content */}
-      <div className="pb-6">
+      <div className="pb-2 -mt-1.5">
         <h3 className="text-sm font-semibold break-words text-foreground">
           {role.name}
         </h3>

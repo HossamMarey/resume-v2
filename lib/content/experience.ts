@@ -80,17 +80,17 @@ const rawExperience: z.input<typeof ExperienceSchema>[] = [
     companyLogo: "/images/companies/buguard.jpg",
 
     roles: [
-      {
-        name: "Team Lead",
-        startDate: "2025-09",
-        endDate: "present",
-        description:
-          "At Buguard, I served as a Team Lead, managing a diverse team to drive the successful delivery of features from design to production. My role involved collaborating with various functions, including frontend, backend, UI/UX, and QA, to ensure seamless project execution. I leveraged my expertise as a senior frontend developer to guide the team and optimize our development processes.",
-      },
+      // {
+      //   name: "Team Lead",
+      //   startDate: "2025-09",
+      //   endDate: "present",
+      //   description:
+      //     "At Buguard, I served as a Team Lead, managing a diverse team to drive the successful delivery of features from design to production. My role involved collaborating with various functions, including frontend, backend, UI/UX, and QA, to ensure seamless project execution. I leveraged my expertise as a senior frontend developer to guide the team and optimize our development processes.",
+      // },
       {
         name: "Senior Frontend Developer",
         startDate: "2023-06",
-        endDate: "present",
+        endDate: "2026-07",
         description: `
         As a Senior Frontend Developer at Buguard, LLC, an Egypt-based cybersecurity firm, my daily responsibilities revolve around frontend development tasks that aim to enhance Buguard's cybersecurity applications and services. At Buguard, we specialize in providing a comprehensive range of cybersecurity solutions, including Application Security, GRC Services, Bug Bounty Programs, Penetration Testing, Dark Web Monitoring, Red Teaming, Security Consultations, Managed Security Services, and Security Outsourcing to major enterprises and midsize companies.
 
