@@ -3,6 +3,8 @@ import { ImageResponse } from "next/og"
 import { projects } from "@/lib/content/projects"
 import { OG_CONTENT_TYPE, OG_SIZE, renderOgImage } from "@/lib/og"
 
+export const dynamic = "force-static"
+
 export const size = OG_SIZE
 export const contentType = OG_CONTENT_TYPE
 export const alt = "Case study — devtools://hossam"

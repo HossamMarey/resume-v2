@@ -1,5 +1,3 @@
-import { NextResponse } from "next/server"
-
 import { rateLimit } from "@/lib/rate-limit"
 import { contactSchema } from "@/lib/schemas/contact"
 
@@ -7,6 +5,10 @@ const TELEGRAM_API = "https://api.telegram.org"
 const FALLBACK_IP = "unknown"
 
 function getClientIP(request: Request): string {
+  // Set by Cloudflare itself. x-forwarded-for can be spoofed by the client.
+  const cloudflareIP = request.headers.get("cf-connecting-ip")
+  if (cloudflareIP) return cloudflareIP
+
   const forwarded = request.headers.get("x-forwarded-for")
   if (forwarded) {
     const firstHop = forwarded.split(",")[0]?.trim()
@@ -41,22 +43,19 @@ export async function POST(request: Request) {
   try {
     body = await request.json()
   } catch {
-    return NextResponse.json(
-      { ok: false, error: "invalid json" },
-      { status: 400 }
-    )
+    return Response.json({ ok: false, error: "invalid json" }, { status: 400 })
   }
 
   // Honeypot: silently drop if filled (bot prevention)
   const honeypot = body.company
   if (typeof honeypot === "string" && honeypot.length > 0) {
-    return NextResponse.json({ ok: true })
+    return Response.json({ ok: true })
   }
 
   // Optional time-trap: drop if submitted too fast (<1500ms)
   const renderedAt = body.renderedAt
   if (typeof renderedAt === "number" && Date.now() - renderedAt < 1500) {
-    return NextResponse.json({ ok: true })
+    return Response.json({ ok: true })
   }
 
   // Rate limiting
@@ -64,7 +63,7 @@ export async function POST(request: Request) {
   const limitResult = rateLimit(ip, { limit: 5, windowMs: 600_000 })
   if (!limitResult.ok) {
     const retryAfter = Math.ceil((limitResult.resetAt - Date.now()) / 1000)
-    return NextResponse.json(
+    return Response.json(
       { ok: false, error: "rate limited" },
       {
         status: 429,
@@ -76,7 +75,7 @@ export async function POST(request: Request) {
   // Validate with Zod
   const parsed = contactSchema.safeParse(body)
   if (!parsed.success) {
-    return NextResponse.json(
+    return Response.json(
       { ok: false, issues: parsed.error.flatten().fieldErrors },
       { status: 400 }
     )
@@ -87,7 +86,7 @@ export async function POST(request: Request) {
   const token = process.env.TELEGRAM_BOT_TOKEN
   const chatId = process.env.TELEGRAM_CHAT_ID
   if (!token || !chatId) {
-    return NextResponse.json(
+    return Response.json(
       { ok: false, error: "server misconfigured" },
       { status: 500 }
     )
@@ -105,17 +104,17 @@ export async function POST(request: Request) {
     })
 
     if (!res.ok) {
-      return NextResponse.json(
+      return Response.json(
         { ok: false, error: "delivery failed" },
         { status: 502 }
       )
     }
   } catch {
-    return NextResponse.json(
+    return Response.json(
       { ok: false, error: "delivery failed" },
       { status: 502 }
     )
   }
 
-  return NextResponse.json({ ok: true })
+  return Response.json({ ok: true })
 }

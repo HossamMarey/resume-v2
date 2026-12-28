@@ -2,7 +2,7 @@ import { afterEach, beforeEach, vi } from "vitest"
 
 import { _resetRateLimitStore } from "@/lib/rate-limit"
 
-import { POST } from "./route"
+import { POST } from "./contact"
 
 const validBody = {
   name: "Ada",
@@ -121,5 +121,20 @@ describe("POST /api/contact", () => {
 
     const res = await POST(postRequest(validBody, headers))
     expect(res.status).toBe(429)
+  })
+
+  it("limits by cf-connecting-ip, ignoring a spoofed x-forwarded-for", async () => {
+    const send = (spoofed: string) =>
+      POST(
+        postRequest(validBody, {
+          "cf-connecting-ip": "9.9.9.9",
+          "x-forwarded-for": spoofed,
+        })
+      )
+
+    for (let i = 0; i < 5; i++) {
+      expect((await send(`10.0.0.${i}`)).status).toBe(200)
+    }
+    expect((await send("10.0.0.99")).status).toBe(429)
   })
 })
