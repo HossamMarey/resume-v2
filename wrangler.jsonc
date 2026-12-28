@@ -4,6 +4,8 @@
   "main": "worker/index.ts",
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["nodejs_compat"],
+  // Keep variables added in the dashboard; without this every deploy deletes them.
+  "keep_vars": true,
   "assets": {
     "directory": "./out",
     "binding": "ASSETS",
